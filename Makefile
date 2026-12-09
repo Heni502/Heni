@@ -18,7 +18,7 @@ MizzeMenu_FILES = Tweak.xm \
 	UI/MZMenuController.m \
 	Bridge/MZBridge.m
 
-MizzeMenu_CFLAGS = -fobjc-arc -Wno-deprecated-declarations
+MizzeMenu_CFLAGS = -fobjc-arc -Wno-deprecated-declarations -IBridge -IUI
 MizzeMenu_FRAMEWORKS = UIKit QuartzCore CoreGraphics
 
 include $(THEOS_MAKE_PATH)/tweak.mk
