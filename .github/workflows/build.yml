@@ -1,0 +1,51 @@
+name: Build MizzeMenu
+
+# Tự chạy mỗi khi bạn commit. Muốn bấm tay: tab Actions -> Run workflow.
+# (Chỉ muốn build tay thì xóa dòng "push:")
+on:
+  push:
+  workflow_dispatch:
+
+# Có lượt build mới thì hủy lượt cũ để đỡ tốn phút chạy
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Lấy code
+        uses: actions/checkout@v6
+
+      - name: Cài công cụ (ldid, xz)
+        run: brew install ldid xz
+
+      - name: Cài Theos
+        run: |
+          git clone --recursive --depth=1 https://github.com/theos/theos.git "$HOME/theos"
+          mkdir -p "$HOME/theos/sdks"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: Build bản rootful (arm.deb)
+        run: |
+          make clean package FINALPACKAGE=1
+          mkdir -p out
+          cp packages/*.deb out/
+
+      - name: Build bản rootless (arm64.deb)
+        run: |
+          make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+          cp packages/*.deb out/
+          ls -lh out
+
+      - name: Upload file .deb
+        uses: actions/upload-artifact@v6
+        with:
+          name: MizzeMenu-deb
+          path: out/*.deb
+          if-no-files-found: error
