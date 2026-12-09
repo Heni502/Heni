@@ -1,0 +1,9 @@
+Package: com.mizze.ffvnmenu
+Name: Mizze Menu UI
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Giao diện menu HUD (UIKit) cho Free Fire VN - remake
+Maintainer: mizze
+Author: mizze
+Section: Tweaks
+Depends: mobilesubstrate
